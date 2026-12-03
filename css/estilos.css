@@ -1,0 +1,303 @@
+/* =========================================================
+   RANCHITO CAFÉ – Hoja de estilos
+   Paleta (solo 5 colores):
+   fondo      #FBF6EE  crema       → 60 % (fondos)
+   superficie #EFE3D1  latte       → tarjetas y secciones
+   texto      #2A1A12  espresso    → todo el texto
+   principal  #5A3825  café tostado→ 30 % (hero, pie)
+   acento     #C8813A  caramelo    → 10 % (solo botones e íconos)
+   Contraste revisado: texto/fondo 15.5:1 · fondo/principal 9.6:1 · texto/acento 5.3:1
+   ========================================================= */
+
+:root {
+  --fondo: #FBF6EE;
+  --superficie: #EFE3D1;
+  --texto: #2A1A12;
+  --principal: #5A3825;
+  --acento: #C8813A;
+}
+
+/* ---------- Reset básico ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Lora', Georgia, "Times New Roman", serif;
+  background-color: var(--fondo);
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;   /* las imágenes nunca se salen de la pantalla */
+  height: auto;
+  display: block;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+}
+
+/* ---------- Botón ---------- */
+.boton {
+  display: inline-block;
+  background-color: var(--acento);
+  color: var(--texto);
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 0.9rem 1.8rem;
+  border-radius: 999px;
+  transition: transform 0.2s;
+}
+
+.boton:hover,
+.boton:focus-visible {
+  transform: translateY(-3px);
+  outline: 3px solid var(--texto);
+  outline-offset: 3px;
+}
+
+.boton--chico {
+  padding: 0.5rem 1.2rem;
+}
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  background-color: var(--principal);
+}
+
+.logo {
+  color: var(--fondo);
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.logo span {
+  font-style: italic;
+  font-weight: normal;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.menu a:not(.boton) {
+  color: var(--fondo);
+  text-decoration: none;
+  font-family: 'Lora', Georgia, "Times New Roman", serif;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;     /* en celular: uno debajo del otro */
+  align-items: center;
+  gap: 2rem;
+  padding: 3rem 5% 4rem;
+  background-color: var(--principal);
+  color: var(--fondo);
+  text-align: center;
+}
+
+.hero__etiqueta {
+  font-family: Arial, Helvetica, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);   /* tamaño que se adapta a la pantalla */
+  margin-bottom: 1rem;
+}
+
+.hero__subtitulo {
+  font-size: 1.1rem;
+  max-width: 36rem;
+  margin: 0 auto 2rem;
+}
+
+.hero__imagen {
+  width: min(320px, 80%);
+}
+
+/* ---------- Beneficios ---------- */
+.beneficios {
+  padding: 4rem 5%;
+  text-align: center;
+}
+
+.beneficios h2 {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  margin-bottom: 2.5rem;
+}
+
+.tarjetas {
+  display: flex;
+  flex-wrap: wrap;            /* si no caben, bajan a la siguiente fila */
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  flex: 1 1 260px;            /* crecen, se encogen, mínimo 260px */
+  max-width: 360px;
+  padding: 2rem 1.5rem;
+  background-color: var(--superficie);
+  border-radius: 1.25rem;
+  transition: transform 0.2s;
+}
+
+.tarjeta:hover {
+  transform: translateY(-6px);
+}
+
+.tarjeta h3 {
+  font-size: 1.3rem;
+}
+
+.tarjeta p {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ---------- Cierre ---------- */
+.cierre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 5% 4rem;
+  padding: 3rem 1.5rem;
+  background-color: var(--superficie);
+  border-radius: 1.5rem;
+  text-align: center;
+}
+
+.cierre h2 {
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  max-width: 30rem;
+}
+
+.cierre p {
+  font-family: Arial, Helvetica, sans-serif;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Pie de página ---------- */
+.pie {
+  background-color: var(--principal);
+  color: var(--fondo);
+  text-align: center;
+  padding: 1.5rem 5%;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9rem;
+}
+
+/* =========================================================
+   TABLET Y COMPUTADORA (desde 768px de ancho)
+   ========================================================= */
+@media (min-width: 768px) {
+  .hero {
+    flex-direction: row;      /* texto a la izquierda, imagen a la derecha */
+    justify-content: space-between;
+    text-align: left;
+    padding: 5rem 8%;
+  }
+
+  .hero__texto {
+    flex: 1;
+  }
+
+  .hero__subtitulo {
+    margin-left: 0;
+  }
+
+  .hero__imagen {
+    flex: 0 0 38%;
+  }
+}
+
+/* En celulares muy pequeños se oculta el enlace "Nosotros" */
+@media (max-width: 400px) {
+  .menu a:not(.boton) {
+    display: none;
+  }
+}
+
+/* =========================================================
+NUEVO: etiqueta "Proyecto académico" y pie de página
+========================================================= */
+/* Logo y etiqueta uno junto al otro */
+.marca {
+display: flex;
+align-items: center;
+flex-wrap: wrap;
+gap: 0.6rem;
+}
+/* La etiqueta (badge) */
+.insignia {
+background-color: var(--superficie);
+color: var(--texto);
+font-family: Arial, Helvetica, sans-serif;
+font-size: 0.7rem;
+font-weight: bold;
+text-transform: uppercase;
+letter-spacing: 0.05em;
+padding: 0.25rem 0.6rem;
+border-radius: 999px;
+}
+/* Pie de página acomodado en columna */
+.pie {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 1rem;
+padding: 2rem 5%;
+}
+/* Enlace a La Scripteca */
+.pie__creditos a {
+color: var(--fondo);
+font-weight: bold;
+white-space: nowrap; /* que no se corte en dos líneas */
+}
+/* Fila de íconos de redes */
+.redes {
+display: flex;
+align-items: center;
+gap: 1rem;
+list-style: none; /* quita los puntitos de la lista */
+}
+.redes a {
+display: block;
+border-radius: 10px;
+transition: transform 0.2s;
+}
+.redes a:hover,
+.redes a:focus-visible {
+transform: translateY(-3px);
+outline: 2px solid var(--fondo);
+outline-offset: 3px;
+}
+.pie__copy {
+font-size: 0.8rem;
+}
